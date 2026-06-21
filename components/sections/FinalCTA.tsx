@@ -4,20 +4,48 @@ import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { BladeReveal } from "@/components/motion/primitives";
 
+// FIX: Next.js serves static assets from /public at the site ROOT, not
+// relative to the component file. A relative path like "./images/x.png"
+// resolves against the current URL the user is on (e.g. /about), so the
+// image breaks the moment this section renders on any page other than the
+// one it happened to work on. Drop your image at:
+//   /public/images/cta-image.png
+// and reference it from the root like this:
+const CTA_IMAGE_URL = "/images/CTA-image.png";
+
 export default function FinalCTA() {
   return (
-    <section className="py-20 lg:py-32 bg-cavalier-black relative text-white overflow-hidden">
+    <section className="relative py-20 lg:py-32 bg-cavalier-black text-white overflow-hidden">
+      {/*
+        FIX: this wrapper now has `relative` so it establishes its own
+        stacking context, and an explicit `z-0`. The content block below
+        has `relative z-10` instead of the old `z-50` with no `position`
+        set — a z-index with no position is a no-op, so the previous
+        "z-50" was doing nothing; the content only happened to render on
+        top because of DOM order, which is fragile and breaks the moment
+        anything else gets added to the section.
+      */}
       <div className="absolute inset-0 z-0">
         <img
-          src="./images/CTO-image.png"
+          src={CTA_IMAGE_URL}
           alt="Cavalier Hair Design Salon Interior"
           className="w-full h-full object-cover"
         />
-       
-        <div className="absolute inset-0 bg-gradient-to-r from-cavalier-black/90 via-cavalier-black/70 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-cavalier-black/60 via-transparent to-transparent" />
+        {/*
+          FIX: the original gradient was bg-gradient-to-r (dark on the
+          left, fading to clear on the right) — that's correct for the
+          Hero, where the text sits in a left-aligned column. This section's
+          text is centered (`text-center`), so a left-heavy gradient left
+          the right half of the headline sitting on a much lighter part of
+          the image. Switched to a symmetric radial-style dark overlay plus
+          a bottom scrim, so contrast is even across the whole headline
+          regardless of where a word lands horizontally.
+        */}
+        <div className="absolute inset-0 bg-cavalier-black/70" />
+        <div className="absolute inset-0 bg-gradient-to-t from-cavalier-black/70 via-cavalier-black/20 to-cavalier-black/40" />
       </div>
-      <div className="container text-center space-y-8 z-50">
+
+      <div className="relative z-10 container text-center space-y-8">
         <h2 className="text-4xl sm:text-5xl lg:text-6xl font-serif-accent leading-tight">
           <BladeReveal className="text-white">
             Your Best Hair Starts Here.
