@@ -184,19 +184,7 @@ export default function Location() {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
             <MapView
-              className="h-full min-h-96"
-              initialCenter={SALON_LOCATION}
-              initialZoom={15}
-              onMapReady={(map) => {
-                // Drop a marker at the salon once the map + marker library are ready.
-                if (window.google?.maps?.marker) {
-                  new window.google.maps.marker.AdvancedMarkerElement({
-                    map,
-                    position: SALON_LOCATION,
-                    title: "Cavalier and Textur Hair Design",
-                  });
-                }
-              }}
+             
             />
           </motion.div>
         </div>
