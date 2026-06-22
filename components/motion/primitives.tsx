@@ -172,7 +172,43 @@ export function BladeRevealOnMount({
   );
 }
 
-// ── Word-by-word reveal for body copy under a headline ─────────────────────
+// ── Diagonal Reveal — for image cards (e.g. Services) ───────────────────────
+// A distinct motion signature from BladeReveal: instead of a horizontal
+// blade pass (used on text headlines), this wipes the image in along a
+// diagonal edge — gives photo cards their own identifiable "this just
+// arrived" moment without reusing the exact same effect as every headline
+// on the page.
+//
+// The clip-path is a 4-point parallelogram with one slanted edge (using an
+// overshoot beyond 100/0 so the slant is visible even at the box's actual
+// aspect ratio) that sweeps from fully hidden to fully shown. Framer Motion
+// interpolates each polygon point linearly and independently, so the shape
+// must keep the same number of points with a consistent slant throughout —
+// a naive "collapsed point -> full rectangle" tween does NOT read as a
+// diagonal wipe, it reads as the box growing from a corner.
+export function DiagonalReveal({
+  children,
+  delay = 0,
+  className,
+}: {
+  children: ReactNode;
+  delay?: number;
+  className?: string;
+}) {
+  return (
+    <motion.div
+      className={`relative overflow-hidden ${className ?? ""}`}
+      initial={{ clipPath: "polygon(-10% 100%, 10% 100%, -10% 120%, -30% 120%)" }}
+      whileInView={{ clipPath: "polygon(0% 0%, 110% 0%, 110% 110%, -10% 110%)" }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.8, ease: [0.65, 0, 0.35, 1], delay }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+
 export function WordReveal({
   text,
   className,
