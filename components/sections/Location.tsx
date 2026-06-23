@@ -72,8 +72,13 @@ export default function Location() {
     <section id="contact" className="py-20 lg:py-32 bg-white">
       <div className="container">
         <div className="text-center mb-16">
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-serif-accent leading-tight text-cavalier-black mb-6">
+          <h2 className=" hidden md:block text-4xl sm:text-5xl lg:text-6xl font-serif-accent leading-tight text-cavalier-black mb-6">
             <BladeReveal>Visit Our Downtown Salon</BladeReveal>
+          </h2>
+          <h2 className=" md:hidden  text-4xl sm:text-5xl lg:text-6xl font-serif-accent leading-tight text-cavalier-black mb-6">
+            <BladeReveal viewport={{ once: true, margin: "0px" }}>
+              Visit Our Downtown Salon
+            </BladeReveal>
           </h2>
 
           {/* Live status pill — computed from real hours, refreshes every

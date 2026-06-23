@@ -8,14 +8,16 @@
 // ("BladeReveal" below). Everything else (fade-up, stagger, hover lift)
 // stays quiet and disciplined so the blade reveal keeps its impact.
 // ─────────────────────────────────────────────────────────────────────────────
-'use client';
+"use client";
 
-import { motion, type Variants } from "framer-motion";
+import { motion, type Variants, type ViewportOptions } from "framer-motion";
 import { ReactNode } from "react";
 
 // Standard viewport config: fires once, slightly before fully in view.
-export const VIEWPORT = { once: true, margin: "-80px" } as const;
-
+export const VIEWPORT = {
+  once: true,
+  margin: "-80px",
+};
 // ── Fade up — quiet workhorse for paragraphs, cards, images ────────────────
 export const fadeUp: Variants = {
   hidden: { opacity: 0, y: 28 },
@@ -114,27 +116,29 @@ export function BladeReveal({
   children,
   delay = 0,
   className,
+  viewport = VIEWPORT,
 }: {
   children: ReactNode;
   delay?: number;
   className?: string;
+  viewport?: ViewportOptions;
 }) {
   return (
     <motion.div
       className={`relative inline-block overflow-hidden ${className ?? ""}`}
       initial={{ clipPath: "inset(0 100% 0 0)" }}
       whileInView={{ clipPath: "inset(0 0% 0 0)" }}
-      viewport={VIEWPORT}
+      viewport={viewport}
       transition={{ duration: 0.9, ease: [0.77, 0, 0.18, 1], delay }}
     >
       {children}
-      {/* the blade edge — a bright line that leads the reveal */}
+
       <motion.span
         aria-hidden
         className="absolute inset-y-0 right-0 w-[3px] bg-cavalier-blue"
         initial={{ opacity: 1 }}
         whileInView={{ opacity: [1, 1, 0] }}
-        viewport={VIEWPORT}
+        viewport={viewport}
         transition={{ duration: 0.9, delay, times: [0, 0.85, 1] }}
       />
     </motion.div>
@@ -198,8 +202,12 @@ export function DiagonalReveal({
   return (
     <motion.div
       className={`relative overflow-hidden ${className ?? ""}`}
-      initial={{ clipPath: "polygon(-10% 100%, 10% 100%, -10% 120%, -30% 120%)" }}
-      whileInView={{ clipPath: "polygon(0% 0%, 110% 0%, 110% 110%, -10% 110%)" }}
+      initial={{
+        clipPath: "polygon(-10% 100%, 10% 100%, -10% 120%, -30% 120%)",
+      }}
+      whileInView={{
+        clipPath: "polygon(0% 0%, 110% 0%, 110% 110%, -10% 110%)",
+      }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.8, ease: [0.65, 0, 0.35, 1], delay }}
     >
@@ -207,7 +215,6 @@ export function DiagonalReveal({
     </motion.div>
   );
 }
-
 
 export function WordReveal({
   text,
@@ -227,7 +234,9 @@ export function WordReveal({
       viewport={VIEWPORT}
       variants={{
         hidden: {},
-        visible: { transition: { staggerChildren: 0.03, delayChildren: delay } },
+        visible: {
+          transition: { staggerChildren: 0.03, delayChildren: delay },
+        },
       }}
     >
       {words.map((word, i) => (
@@ -236,7 +245,11 @@ export function WordReveal({
           className="inline-block mr-[0.25em]"
           variants={{
             hidden: { opacity: 0, y: 8 },
-            visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" } },
+            visible: {
+              opacity: 1,
+              y: 0,
+              transition: { duration: 0.4, ease: "easeOut" },
+            },
           }}
         >
           {word}

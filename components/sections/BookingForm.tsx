@@ -38,8 +38,13 @@ export default function BookingForm() {
     <section id="booking-form" className="py-20 lg:py-32 bg-cavalier-light-gray">
       <div className="container">
         <div className="max-w-2xl mx-auto text-center mb-12">
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-serif-accent leading-tight text-cavalier-black mb-6">
+          <h2 className=" hidden md:block text-4xl sm:text-5xl lg:text-6xl font-serif-accent leading-tight text-cavalier-black mb-6">
             <BladeReveal>Ready For Your Next Appointment?</BladeReveal>
+          </h2>
+          <h2 className=" md:hidden  text-4xl sm:text-5xl lg:text-6xl font-serif-accent leading-tight text-cavalier-black mb-6">
+            <BladeReveal viewport={{ once: true, margin: "0px" }}>
+              Ready For Your Next Appointment?
+            </BladeReveal>
           </h2>
           <motion.p
             className="text-lg text-cavalier-text"

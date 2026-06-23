@@ -15,8 +15,11 @@ export default function SocialProof() {
     <section className="py-20 lg:py-32 bg-cavalier-light-gray">
       <div className="container">
         <div className="text-center mb-16">
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-serif-accent leading-tight text-cavalier-black mb-6">
-            <BladeReveal>Trusted Across Winnipeg</BladeReveal>
+          <h2 className=" hidden md:block text-4xl sm:text-5xl lg:text-6xl font-serif-accent leading-tight text-cavalier-black mb-6">
+            <BladeReveal viewport={{ once: true, margin: "-80px" }} >Trusted Across Winnipeg</BladeReveal>
+          </h2>
+          <h2 className=" md:hidden  text-4xl sm:text-5xl lg:text-6xl font-serif-accent leading-tight text-cavalier-black mb-6">
+            <BladeReveal viewport={{ once: true, margin: "0px" }}>Trusted Across Winnipeg</BladeReveal>
           </h2>
           <motion.div
             className="flex justify-center items-center gap-1 mb-4 text-2xl"
@@ -55,7 +58,7 @@ export default function SocialProof() {
                     <span key={i} className="text-cavalier-blue">★</span>
                   ))}
                 </div>
-                <p className="text-cavalier-text italic leading-relaxed">"{testimonial.quote}"</p>
+                <p className="text-cavalier-text italic leading-relaxed">&quot;{testimonial.quote}&quot;</p>
                 <p className="text-sm font-semibold text-cavalier-black">— {testimonial.author}</p>
               </motion.div>
             </StaggerItem>

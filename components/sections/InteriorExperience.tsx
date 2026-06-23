@@ -21,8 +21,13 @@ export default function InteriorExperience() {
     <section className="py-20 lg:py-32 bg-white overflow-hidden">
       <div className="container">
         <div className="text-center mb-16">
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-serif-accent leading-tight text-cavalier-black mb-6">
-            <BladeReveal>A Space Designed For Comfort.</BladeReveal>
+          <h2 className=" hidden md:block text-4xl sm:text-5xl lg:text-6xl font-serif-accent leading-tight text-cavalier-black mb-6">
+            <BladeReveal viewport={{ once: true, margin: "-80px" }}>A Space Designed For Comfort.</BladeReveal>
+          </h2>
+          <h2 className=" md:hidden  text-4xl sm:text-5xl lg:text-6xl font-serif-accent leading-tight text-cavalier-black mb-6">
+            <BladeReveal viewport={{ once: true, margin: "0px" }}>
+              A Space Designed For Comfort.
+            </BladeReveal>
           </h2>
           <motion.p
             className="text-lg text-cavalier-text max-w-2xl mx-auto"

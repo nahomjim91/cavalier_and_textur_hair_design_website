@@ -46,8 +46,13 @@ export default function FinalCTA() {
       </div>
 
       <div className="relative z-10 container text-center space-y-8">
-        <h2 className="text-4xl sm:text-5xl lg:text-6xl font-serif-accent leading-tight">
-          <BladeReveal className="text-white">
+        <h2 className=" hidden md:block text-4xl sm:text-5xl lg:text-6xl font-serif-accent leading-tight">
+          <BladeReveal viewport={{ once: true, margin: "-80px" }} className="text-white">
+            Your Best Hair Starts Here.
+          </BladeReveal>
+        </h2>
+        <h2 className=" md:hidden  text-4xl sm:text-5xl lg:text-6xl font-serif-accent leading-tight">
+          <BladeReveal viewport={{ once: true, margin: "0px" }}>
             Your Best Hair Starts Here.
           </BladeReveal>
         </h2>
