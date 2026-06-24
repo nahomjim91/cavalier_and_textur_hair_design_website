@@ -1,67 +1,195 @@
-import { Button } from "@/components/ui/button";
+// components/Footer.tsx
+import { SiInstagram, SiFacebook } from "@icons-pack/react-simple-icons";
+import {
+  BUSINESS_NAME,
+  LOGO_URL,
+  SALON_ADDRESS_DISPLAY,
+  PHONE_NUMBER,
+  PHONE_NUMBER_TEL,
+  EMAIL,
+  HOURS,
+  SOCIAL_LINKS,
+  formatHourShort,
+} from "@/lib/business";
 
-const LOGO_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310519663476927397/Wb3bqgdPyBmZnHdTpjzMNY/cavalier-logo-mark-Pe9u6oyKXyZ3knQELqUod4.webp";
+const SOCIAL_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  Instagram: SiInstagram,
+  Facebook: SiFacebook,
+};
 
 export default function Footer() {
   return (
-    <footer className="bg-white border-t border-border">
-      <div className="container py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
-          {/* Brand */}
-          <div className="space-y-4">
-            <div className="flex items-center gap-2">
-              <img src={LOGO_URL} alt="Cavalier Logo" className="w-8 h-8" />
-              <span className="font-serif-accent text-lg font-bold text-cavalier-black">
-                Cavalier
+    <footer className="bg-white border-t border-border relative overflow-hidden">
+
+      {/* Watermark — faint on white */}
+      <span
+        aria-hidden
+        className="pointer-events-none select-none absolute bottom-0 left-1/2 -translate-x-1/2 font-serif-accent font-bold leading-none whitespace-nowrap text-cavalier-black opacity-[0.1]"
+        style={{ fontSize: "clamp(72px, 14vw, 160px)", letterSpacing: "-0.02em" }}
+      >
+        CAVALIER
+      </span>
+
+      <div className="container relative z-10">
+
+        {/* Top bar — brand + socials */}
+        <div className="flex items-center justify-between py-10 border-b border-border">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-full border border-cavalier-blue flex items-center justify-center shrink-0">
+              <img src={LOGO_URL} alt="" className="w-4 h-4 object-contain" />
+            </div>
+            <div>
+              <span className="font-serif-accent text-[1.1rem] font-bold text-cavalier-black leading-tight block">
+                Cavalier &amp; Textur
+              </span>
+              <span className="text-[13px] uppercase tracking-[0.14em] text-cavalier-text/70 leading-none">
+                Hair Design · Winnipeg
               </span>
             </div>
-            <p className="text-sm text-cavalier-text">
-              Premium barbering and salon services in downtown Winnipeg.
+          </div>
+          <div className="flex gap-2.5">
+            {SOCIAL_LINKS.map((social) => {
+              const Icon = SOCIAL_ICONS[social.label];
+              return (
+                <a
+                  key={social.label}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${BUSINESS_NAME} on ${social.label}`}
+                  className="w-9 h-9 rounded-full border border-border flex items-center justify-center text-cavalier-text hover:border-cavalier-blue hover:text-cavalier-blue transition-colors"
+                >
+                  {Icon ? <Icon className="w-4 h-4" /> : social.label[0]}
+                </a>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Main grid */}
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-10 py-10">
+
+          {/* About */}
+          <div className="space-y-3">
+            <p className="text-[16px] uppercase tracking-[0.14em] text-cavalier-blue font-semibold">
+              About
+            </p>
+            <p className="text-[14px] leading-relaxed text-cavalier-text/80">
+              Premium barbering and salon services in the heart of downtown Winnipeg.
+              Precision cuts, hot towel shaves, and expert colour — every visit, every time.
             </p>
           </div>
 
-          {/* Quick Links */}
-          <div className="space-y-4">
-            <h4 className="font-semibold text-cavalier-black">Quick Links</h4>
-            <ul className="space-y-2 text-sm">
-              <li><a href="#services" className="text-cavalier-text hover:text-cavalier-blue transition-colors">Services</a></li>
-              <li><a href="#about" className="text-cavalier-text hover:text-cavalier-blue transition-colors">About</a></li>
-              <li><a href="#gallery" className="text-cavalier-text hover:text-cavalier-blue transition-colors">Gallery</a></li>
-              <li><a href="#contact" className="text-cavalier-text hover:text-cavalier-blue transition-colors">Contact</a></li>
+          {/* Navigate */}
+          <div className="space-y-3">
+            <p className="text-[16px] uppercase tracking-[0.14em] text-cavalier-blue font-semibold">
+              Navigate
+            </p>
+            <ul className="space-y-2">
+              {(["services", "about", "gallery", "contact"] as const).map((id) => (
+                <li key={id}>
+                  <a
+                    href={`#${id}`}
+                    className="text-[14px] text-cavalier-text/80 hover:text-cavalier-black transition-colors capitalize"
+                  >
+                    {id.charAt(0).toUpperCase() + id.slice(1)}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Hours */}
-          <div className="space-y-4">
-            <h4 className="font-semibold text-cavalier-black">Hours</h4>
-            <ul className="space-y-2 text-sm text-cavalier-text">
-              <li>Mon–Fri: 9 AM – 7 PM</li>
-              <li>Sat: 10 AM – 6 PM</li>
-              <li>Sun: Closed</li>
+          {/* Find Us */}
+          <div className="space-y-3 md:col-span-2">
+            <p className="text-[16px] uppercase tracking-[0.14em] text-cavalier-blue font-semibold">
+              Find Us
+            </p>
+            <address className="text-[14px] text-cavalier-text/80 not-italic leading-relaxed space-y-1">
+              <p>{SALON_ADDRESS_DISPLAY}</p>
+              <p>
+                <a
+                  href={`tel:${PHONE_NUMBER_TEL}`}
+                  className="hover:text-cavalier-black transition-colors"
+                >
+                  {PHONE_NUMBER}
+                </a>
+              </p>
+              <p>
+                <a
+                  href={`mailto:${EMAIL}`}
+                  className="hover:text-cavalier-black transition-colors"
+                >
+                  {EMAIL}
+                </a>
+              </p>
+            </address>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+
+            <ul className="space-y-1 pt-2">
+              {HOURS.map((h) => (
+                <li key={h.day} className="flex justify-between text-[14px]">
+                  <span className="text-cavalier-text/80">{h.day}</span>
+                  <span className="text-cavalier-text/90">
+                    {h.open === null
+                      ? "Closed"
+                      : `${formatHourShort(h.open)}–${formatHourShort(h.close!)}`}
+                  </span>
+                </li>
+              ))}
             </ul>
+            <div></div>
+            </div>
           </div>
 
           {/* CTA */}
-          <div className="space-y-4">
-            <h4 className="font-semibold text-cavalier-black">Ready to Book?</h4>
-            <Button
-              className="w-full bg-cavalier-blue hover:bg-blue-700 text-white font-medium"
-              onClick={() => document.getElementById("booking-form")?.scrollIntoView({ behavior: "smooth" })}
+          <div className="space-y-3">
+            <p className="text-[16px] uppercase tracking-[0.14em] text-cavalier-blue font-semibold">
+              Book a Visit
+            </p>
+            <button
+              onClick={() =>
+                document
+                  .getElementById("booking-form")
+                  ?.scrollIntoView({ behavior: "smooth" })
+              }
+              className={[
+                "w-full py-3 bg-cavalier-blue hover:bg-blue-700 text-white",
+                "text-[14px] font-semibold uppercase tracking-[0.06em]",
+                "rounded-sm transition-colors duration-200",
+              ].join(" ")}
             >
-              Book Now
-            </Button>
+              Reserve Your Chair
+            </button>
+            <p className="text-[13px] text-cavalier-text/60 text-center leading-relaxed">
+              Walk-ins welcome&nbsp;·&nbsp;Same-day slots available
+            </p>
           </div>
         </div>
 
-        {/* Bottom */}
-        <div className="border-t border-border pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-cavalier-text/60">
-          <p>&copy; 2026 Cavalier and Textur Hair Design. All rights reserved.</p>
-          <div className="flex gap-6">
-            <a href="#" className="hover:text-cavalier-blue transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-cavalier-blue transition-colors">Terms of Service</a>
-          </div>
+        {/* Bottom bar */}
+        <div className="border-t border-border py-5 flex flex-col md:flex-row justify-between items-center gap-3">
+          <p className="text-[13px] text-cavalier-text/60">
+            &copy; 2026 {BUSINESS_NAME}. All rights reserved.
+          </p>
+          <nav className="flex gap-5" aria-label="Legal links">
+            <a
+              href="#"
+              className="text-[13px] text-cavalier-text/60 hover:text-cavalier-black transition-colors"
+            >
+              Privacy Policy
+            </a>
+            <a
+              href="#"
+              className="text-[13px] text-cavalier-text/60 hover:text-cavalier-black transition-colors"
+            >
+              Terms of Service
+            </a>
+          </nav>
         </div>
       </div>
+
+      {/* Closing blue rule — the blade */}
+      <div className="h-[3px] bg-cavalier-blue" aria-hidden />
     </footer>
   );
 }

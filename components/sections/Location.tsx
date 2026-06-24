@@ -1,33 +1,38 @@
-'use client';
+"use client";
 
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { BladeReveal, StaggerGroup, StaggerItem } from "@/components/motion/primitives";
+import {
+  BladeReveal,
+  StaggerGroup,
+  StaggerItem,
+} from "@/components/motion/primitives";
 import { MapView } from "@/components/Map";
 import { MapPin, Clock, Phone, Mail, Car, Navigation } from "lucide-react";
+import {
+  BUSINESS_NAME,
+  SALON_GEO,
+  SALON_ADDRESS_DISPLAY,
+  PHONE_NUMBER,
+  PHONE_NUMBER_TEL,
+  EMAIL,
+  HOURS,
+  formatHour,
+} from "@/lib/business";
 
-// Approximate coordinates for 612 Ellice Ave, Winnipeg — adjust to the
-// salon's actual address if this needs to be pixel-precise.
-const SALON_LOCATION = { lat: 49.8794, lng: -97.1597 };
-const SALON_ADDRESS = "612 Ellice Ave, Winnipeg, MB";
-const PHONE_NUMBER = "(204) 555-0123";
-const EMAIL = "info@cavalierdesign.ca";
-
-// Weekly hours, used both to render the schedule and to compute live
-// open/closed status — this is the detail that makes the section feel
-// like a real, current product rather than static printed text.
-const HOURS: { day: string; open: number | null; close: number | null }[] = [
-  { day: "Monday", open: 9, close: 19 },
-  { day: "Tuesday", open: 9, close: 19 },
-  { day: "Wednesday", open: 9, close: 19 },
-  { day: "Thursday", open: 9, close: 19 },
-  { day: "Friday", open: 9, close: 19 },
-  { day: "Saturday", open: 10, close: 18 },
-  { day: "Sunday", open: null, close: null },
-];
+// NOTE: address, phone, email, hours, and the formatHour helper now all
+// come from lib/business.ts instead of being defined here separately —
+// this used to be its own independent copy of the same data that lives in
+// the footer and the JSON-LD schema, which is exactly the kind of
+// inconsistent NAP (Name/Address/Phone) data search engines penalize.
+// Edit lib/business.ts once and the footer, this section, and the
+// structured data all stay in sync automatically.
 
 function useOpenStatus() {
-  const [status, setStatus] = useState<{ isOpen: boolean; label: string } | null>(null);
+  const [status, setStatus] = useState<{
+    isOpen: boolean;
+    label: string;
+  } | null>(null);
 
   useEffect(() => {
     const compute = () => {
@@ -42,10 +47,16 @@ function useOpenStatus() {
       }
       if (hour >= today.open && hour < today.close) {
         const closeHour = today.close > 12 ? today.close - 12 : today.close;
-        setStatus({ isOpen: true, label: `Open now · until ${closeHour}${today.close >= 12 ? "PM" : "AM"}` });
+        setStatus({
+          isOpen: true,
+          label: `Open now · until ${closeHour}${today.close >= 12 ? "PM" : "AM"}`,
+        });
       } else if (hour < today.open) {
         const openHour = today.open > 12 ? today.open - 12 : today.open;
-        setStatus({ isOpen: false, label: `Opens at ${openHour}${today.open >= 12 ? "PM" : "AM"} today` });
+        setStatus({
+          isOpen: false,
+          label: `Opens at ${openHour}${today.open >= 12 ? "PM" : "AM"} today`,
+        });
       } else {
         setStatus({ isOpen: false, label: "Closed for the day" });
       }
@@ -58,27 +69,16 @@ function useOpenStatus() {
   return status;
 }
 
-function formatHour(h: number) {
-  const period = h >= 12 ? "PM" : "AM";
-  const display = h > 12 ? h - 12 : h;
-  return `${display}:00 ${period}`;
-}
-
 export default function Location() {
   const status = useOpenStatus();
-  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${SALON_LOCATION.lat},${SALON_LOCATION.lng}`;
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${SALON_GEO.lat},${SALON_GEO.lng}`;
 
   return (
     <section id="contact" className="py-20 lg:py-32 bg-white">
       <div className="container">
         <div className="text-center mb-16">
-          <h2 className=" hidden md:block text-4xl sm:text-5xl lg:text-6xl font-serif-accent leading-tight text-cavalier-black mb-6">
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-serif-accent leading-tight text-cavalier-black mb-6">
             <BladeReveal>Visit Our Downtown Salon</BladeReveal>
-          </h2>
-          <h2 className=" md:hidden  text-4xl sm:text-5xl lg:text-6xl font-serif-accent leading-tight text-cavalier-black mb-6">
-            <BladeReveal viewport={{ once: true, margin: "0px" }}>
-              Visit Our Downtown Salon
-            </BladeReveal>
           </h2>
 
           {/* Live status pill — computed from real hours, refreshes every
@@ -117,7 +117,7 @@ export default function Location() {
                 </div>
                 <h3 className="font-semibold text-cavalier-black">Location</h3>
                 <p className="text-sm text-cavalier-text leading-relaxed">
-                  {SALON_ADDRESS}
+                  {SALON_ADDRESS_DISPLAY}
                 </p>
                 <span className="inline-flex items-center gap-1 text-sm font-medium text-cavalier-blue opacity-0 group-hover:opacity-100 transition-opacity">
                   Get directions <Navigation className="w-3.5 h-3.5" />
@@ -136,7 +136,9 @@ export default function Location() {
                     <div key={h.day} className="flex justify-between gap-2">
                       <span className="text-cavalier-text/70">{h.day}</span>
                       <span className="font-medium text-right">
-                        {h.open === null ? "Closed" : `${formatHour(h.open)} – ${formatHour(h.close!)}`}
+                        {h.open === null
+                          ? "Closed"
+                          : `${formatHour(h.open)} – ${formatHour(h.close!)}`}
                       </span>
                     </div>
                   ))}
@@ -152,7 +154,7 @@ export default function Location() {
                 <h3 className="font-semibold text-cavalier-black">Contact</h3>
                 <div className="space-y-2 text-sm">
                   <a
-                    href={`tel:${PHONE_NUMBER.replace(/[^0-9]/g, "")}`}
+                    href={`tel:${PHONE_NUMBER_TEL}`}
                     className="flex items-center gap-2 text-cavalier-text hover:text-cavalier-blue transition-colors"
                   >
                     <Phone className="w-3.5 h-3.5" /> {PHONE_NUMBER}
@@ -174,7 +176,8 @@ export default function Location() {
                 </div>
                 <h3 className="font-semibold text-cavalier-black">Parking</h3>
                 <p className="text-sm text-cavalier-text leading-relaxed">
-                  Convenient street parking and nearby public parking available. Easy downtown access.
+                  Convenient street parking and nearby public parking available.
+                  Easy downtown access.
                 </p>
               </div>
             </StaggerItem>
@@ -188,9 +191,7 @@ export default function Location() {
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
-            <MapView
-             
-            />
+            <MapView />
           </motion.div>
         </div>
       </div>
