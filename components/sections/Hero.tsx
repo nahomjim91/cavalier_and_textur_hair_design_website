@@ -114,24 +114,6 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Floating trust chip — pinned to the bottom-right corner of the
-            hero's fixed-height image area, well clear of the text column's
-            max-w-lg boundary, so it can never overlap the headline/body. */}
-        <motion.div
-          initial={{ opacity: 0, y: 20, scale: 0.95 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.6, delay: 1.05, ease: [0.16, 1, 0.3, 1] }}
-          className="hidden md:flex absolute bottom-8 right-6 lg:right-12 z-20 items-center gap-4 bg-white/95 backdrop-blur rounded-xl px-6 py-4 shadow-2xl"
-        >
-          <div className="text-cavalier-blue text-2xl tracking-tight leading-none">★★★★★</div>
-          <div className="h-8 w-px bg-cavalier-black/10" />
-          <div>
-            <p className="text-sm font-semibold text-cavalier-black leading-tight">
-              <CountUp value={315} suffix="+" /> reviews
-            </p>
-            <p className="text-xs text-cavalier-text/60">Trusted across Winnipeg</p>
-          </div>
-        </motion.div>
       </div>
 
       {/* Trust Bar — plain white strip, always directly below the fixed-
