@@ -11,7 +11,6 @@ import About from "@/components/sections/About";
 import Services from "@/components/sections/Services";
 import WhyChooseUs from "@/components/sections/WhyChooseUs";
 import InteriorExperience from "@/components/sections/InteriorExperience";
-import SocialProof from "@/components/sections/SocialProof";
 import Gallery from "@/components/sections/Gallery";
 import BookingForm from "@/components/sections/BookingForm";
 import Location from "@/components/sections/Location";
@@ -53,7 +52,6 @@ export default function Home() {
         <Services />
         <WhyChooseUs />
         <InteriorExperience />
-        <SocialProof />
         <Gallery />
         <BookingForm />
         <Location />
