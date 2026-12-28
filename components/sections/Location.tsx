@@ -28,6 +28,10 @@ import {
 // Edit lib/business.ts once and the footer, this section, and the
 // structured data all stay in sync automatically.
 
+// HOURS groups days ("Mon-Wed", "Thu", "Fri-Sat", "Sun"), so each weekday
+// has to be matched to its row. Indexed by Date.getDay(), where Sunday = 0.
+const HOURS_ROW_BY_WEEKDAY = [3, 0, 0, 0, 1, 2, 2];
+
 function useOpenStatus() {
   const [status, setStatus] = useState<{
     isOpen: boolean;
@@ -37,8 +41,7 @@ function useOpenStatus() {
   useEffect(() => {
     const compute = () => {
       const now = new Date();
-      const todayIndex = (now.getDay() + 6) % 7; // Monday = 0
-      const today = HOURS[todayIndex];
+      const today = HOURS[HOURS_ROW_BY_WEEKDAY[now.getDay()]];
       const hour = now.getHours() + now.getMinutes() / 60;
 
       if (today.open === null || today.close === null) {
