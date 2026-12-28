@@ -8,14 +8,14 @@ Website for a barbershop and hair salon in downtown Winnipeg.
 
 ## Features
 
-- Services, gallery, reviews, location and booking on one page
+- Services, gallery, location and booking on one page
 - Booking section designed to hand visitors over to Square Appointments
 - A live "Open now" label based on the shop's hours
 - Business details kept in one file, so the footer, map section and search data always match
 - Structured data, sitemap and robots file for local search
 - Scroll and reveal animations
 
-The booking link, reviews and some contact details are placeholders until the shop provides its own.
+The booking link and some contact details are placeholders until the shop provides its own.
 
 ## Built with
 
